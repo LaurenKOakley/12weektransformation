@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 12-Week Method</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f2a7b3;
+    --rose-light: #fce4e9;
+    --rose-pale: #fdf0f2;
+    --rose-deep: #e8849a;
+    --rose-muted: #f7cdd5;
+    --mauve: #c9848f;
+    --cream: #fdf8f5;
+    --warm-white: #fff9f7;
+    --charcoal: #2d2020;
+    --text: #3d2b2b;
+    --text-muted: #9d7e7e;
+    --text-light: #c4a8a8;
+    --success: #a8c5a0;
+    --border: #f0dde0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    font-weight: 300;
+  }
+
+  /* ─── SCREENS ─── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: block; }
+
+  /* ─── WELCOME ─── */
+  #welcome {
+    background: linear-gradient(160deg, #fdf0f2 0%, #fce4e9 40%, #f9d0d9 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 40px 24px; position: relative; overflow: hidden;
+  }
+  #welcome::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,167,179,0.3) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #welcome::after {
+    content: '';
+    position: absolute; bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,132,143,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .welcome-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--mauve); background: rgba(255,255,255,0.6);
+    padding: 8px 20px; border-radius: 20px; margin-bottom: 32px;
+    border: 1px solid rgba(201,132,143,0.3);
+  }
+  .welcome-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 10vw, 88px); font-weight: 300; line-height: 0.95;
+    color: var(--charcoal); margin-bottom: 8px; letter-spacing: -1px;
+  }
+  .welcome-title em { font-style: italic; color: var(--mauve); }
+  .welcome-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 24px); font-weight: 300; font-style: italic;
+    color: var(--text-muted); margin-bottom: 48px; margin-top: 16px;
+  }
+  .welcome-stats {
+    display: flex; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 600; color: var(--rose-deep); display: block;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-top: 4px;
+  }
+  .welcome-btn {
+    background: var(--charcoal); color: white;
+    padding: 18px 56px; border: none; border-radius: 50px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: all 0.3s ease; position: relative; z-index: 1;
+  }
+  .welcome-btn:hover { background: var(--rose-deep); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(232,132,154,0.35); }
+  .welcome-note { font-size: 12px; color: var(--text-light); margin-top: 20px; font-style: italic; }
+
+  /* ─── SURVEY ─── */
+  #survey { background: var(--warm-white); padding: 40px 24px; }
+  .survey-wrap { max-width: 680px; margin: 0 auto; }
+  .survey-header { text-align: center; margin-bottom: 48px; padding-top: 20px; }
+  .section-tag {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--mauve); margin-bottom: 12px; display: block;
+  }
+  .survey-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 48px); font-weight: 300; color: var(--charcoal); line-height: 1.1;
+  }
+  .survey-header p { color: var(--text-muted); margin-top: 12px; font-size: 15px; }
+
+  .progress-bar-wrap { margin-bottom: 48px; }
+  .progress-steps { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .step-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); transition: all 0.3s ease; flex-shrink: 0;
+  }
+  .step-dot.active { background: var(--rose-deep); width: 24px; border-radius: 4px; }
+  .step-dot.done { background: var(--rose); }
+  .progress-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+
+  .survey-step { display: none; animation: fadeIn 0.4s ease; }
+  .survey-step.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .q-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400; color: var(--charcoal); margin-bottom: 8px;
+  }
+  .q-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+
+  .option-grid { display: grid; gap: 12px; }
+  .option-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .option-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .option-card {
+    border: 1.5px solid var(--border); border-radius: 16px; padding: 20px;
+    cursor: pointer; transition: all 0.25s ease; background: white; text-align: left;
+  }
+  .option-card:hover { border-color: var(--rose); background: var(--rose-pale); }
+  .option-card.selected { border-color: var(--rose-deep); background: var(--rose-pale); }
+  .option-card.selected .opt-icon { background: var(--rose-deep); color: white; }
+  .opt-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--rose-light); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 12px; transition: all 0.25s;
+  }
+  .opt-title { font-weight: 500; font-size: 15px; color: var(--charcoal); margin-bottom: 4px; }
+  .opt-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .day-pill {
+    padding: 14px 4px; text-align: center; border-radius: 12px;
+    border: 1.5px solid var(--border); cursor: pointer; transition: all 0.2s;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.5px; background: white;
+  }
+  .day-pill:hover { border-color: var(--rose); background: var(--rose-pale); }
+  .day-pill.selected { border-color: var(--rose-deep); background: var(--rose-deep); color: white; }
+  .day-short { font-size: 13px; font-weight: 600; display: block; margin-bottom: 2px; }
+
+  .input-field {
+    width: 100%; padding: 16px 20px; border: 1.5px solid var(--border);
+    border-radius: 14px; font-family: 'DM Sans', sans-serif; font-size: 15px;
+    color: var(--text); background: white; outline: none; transition: border 0.2s;
+  }
+  .input-field:focus { border-color: var(--rose-deep); }
+
+  .name-wrap { position: relative; }
+  .name-wrap .input-field { padding-right: 60px; }
+  .name-emoji { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 20px; }
+
+  .survey-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; }
+  .btn-back {
+    background: none; border: 1.5px solid var(--border); color: var(--text-muted);
+    padding: 14px 28px; border-radius: 50px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase; transition: all 0.2s;
+  }
+  .btn-back:hover { border-color: var(--rose); color: var(--rose-deep); }
+  .btn-next {
+    background: var(--charcoal); color: white; border: none;
+    padding: 14px 36px; border-radius: 50px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 1.5px; text-transform: uppercase; transition: all 0.3s;
+  }
+  .btn-next:hover:not(:disabled) { background: var(--rose-deep); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(232,132,154,0.3); }
+  .btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ─── DASHBOARD ─── */
+  #dashboard { background: var(--cream); }
+
+  .dash-header {
+    background: linear-gradient(135deg, #f9d0d9 0%, #fce4e9 100%);
+    padding: 40px 24px 32px; position: relative; overflow: hidden;
+  }
+  .dash-header::after {
+    content: '';
+    position: absolute; bottom: -30px; left: 0; right: 0; height: 60px;
+    background: var(--cream); border-radius: 50% 50% 0 0 / 30px;
+  }
+  .dash-inner { max-width: 900px; margin: 0 auto; }
+  .dash-greeting {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 42px); font-weight: 300; color: var(--charcoal); margin-bottom: 6px;
+  }
+  .dash-greeting em { font-style: italic; color: var(--mauve); }
+  .dash-sub { font-size: 14px; color: var(--text-muted); }
+
+  .week-progress { display: flex; gap: 6px; margin-top: 24px; flex-wrap: wrap; }
+  .week-dot {
+    width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 10px; font-weight: 600; letter-spacing: 0;
+    border: 2px solid transparent; cursor: default; transition: all 0.2s;
+  }
+  .week-dot.done { background: var(--rose-deep); color: white; }
+  .week-dot.current { background: white; border-color: var(--rose-deep); color: var(--rose-deep); }
+  .week-dot.future { background: rgba(255,255,255,0.5); color: var(--text-light); border-color: var(--border); }
+
+  .dash-content { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+
+  .dash-grid { display: grid; grid-template-columns: 1fr 300px; gap: 24px; align-items: start; }
+  @media (max-width: 720px) { .dash-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: white; border-radius: 24px; padding: 28px;
+    border: 1px solid var(--border); box-shadow: 0 2px 20px rgba(45,32,32,0.04);
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--charcoal); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-title span { font-size: 20px; }
+
+  /* Today's Workout Card */
+  .today-week-label {
+    font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--rose-deep); background: var(--rose-pale);
+    padding: 5px 12px; border-radius: 20px; display: inline-block; margin-bottom: 16px;
+  }
+  .today-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; color: var(--charcoal); margin-bottom: 6px;
+  }
+  .today-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+
+  .exercise-list { display: flex; flex-direction: column; gap: 4px; }
+  .exercise-item {
+    display: flex; align-items: flex-start; gap: 12px; padding: 16px;
+    border-radius: 14px; border: 1.5px solid var(--border); transition: all 0.2s;
+    background: white; cursor: pointer;
+  }
+  .exercise-item:hover { border-color: var(--rose-muted); background: var(--rose-pale); }
+  .exercise-item.completed { background: #f0f8ee; border-color: #c5e0c0; }
+  .exercise-check {
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; margin-top: 1px; cursor: pointer;
+  }
+  .exercise-item.completed .exercise-check { background: var(--success); border-color: var(--success); }
+  .exercise-check::after { content: ''; display: none; }
+  .exercise-item.completed .exercise-check::after {
+    display: block; width: 6px; height: 10px;
+    border: 2px solid white; border-top: none; border-left: none;
+    transform: rotate(45deg) translate(-1px, -1px);
+  }
+  .exercise-info { flex: 1; }
+  .exercise-name { font-weight: 500; font-size: 15px; color: var(--charcoal); margin-bottom: 2px; }
+  .exercise-target { font-size: 12px; color: var(--text-muted); }
+  .exercise-recommend {
+    font-size: 11px; color: var(--rose-deep); background: var(--rose-pale);
+    padding: 3px 8px; border-radius: 8px; margin-top: 4px; display: inline-block;
+  }
+  .exercise-log { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+  .log-input {
+    width: 64px; padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; text-align: center;
+    outline: none; transition: border 0.2s; background: var(--cream);
+  }
+  .log-input:focus { border-color: var(--rose-deep); background: white; }
+  .log-label { font-size: 10px; color: var(--text-light); text-align: center; display: block; margin-top: 2px; }
+
+  .section-divider {
+    display: flex; align-items: center; gap: 12px; margin: 20px 0 16px;
+  }
+  .divider-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); white-space: nowrap; }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+
+  .complete-workout-btn {
+    width: 100%; padding: 16px; border: none; border-radius: 14px;
+    background: var(--charcoal); color: white; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: 2px; text-transform: uppercase; margin-top: 20px; transition: all 0.3s;
+  }
+  .complete-workout-btn:hover { background: var(--rose-deep); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(232,132,154,0.3); }
+  .rest-day-card {
+    text-align: center; padding: 40px 28px;
+  }
+  .rest-icon { font-size: 48px; margin-bottom: 16px; }
+  .rest-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--charcoal); margin-bottom: 8px;
+  }
+  .rest-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* Side Cards */
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .stat-card {
+    background: var(--rose-pale); border-radius: 16px; padding: 16px; text-align: center;
+  }
+  .stat-card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 600; color: var(--rose-deep); display: block;
+  }
+  .stat-card-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mauve); margin-top: 2px; }
+
+  .plan-overview { }
+  .plan-focus { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .focus-badge {
+    background: var(--rose-light); color: var(--mauve); padding: 5px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 500;
+  }
+  .schedule-dots { display: flex; gap: 6px; margin-top: 12px; }
+  .sch-day {
+    flex: 1; padding: 8px 4px; border-radius: 8px; text-align: center;
+    font-size: 10px; font-weight: 500; letter-spacing: 0.5px;
+  }
+  .sch-day.on { background: var(--rose-deep); color: white; }
+  .sch-day.off { background: var(--border); color: var(--text-light); }
+
+  /* Weekly View */
+  .week-view { margin-top: 32px; }
+  .week-view-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; color: var(--charcoal); margin-bottom: 16px;
+  }
+  .week-days { display: grid; gap: 10px; }
+  .week-day-row {
+    display: flex; align-items: center; gap: 16px; padding: 16px 20px;
+    background: white; border-radius: 16px; border: 1.5px solid var(--border);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .week-day-row:hover { border-color: var(--rose); }
+  .week-day-row.today { border-color: var(--rose-deep); background: var(--rose-pale); }
+  .week-day-row.completed-day { border-color: #c5e0c0; background: #f0f8ee; }
+  .week-day-row.rest { opacity: 0.6; cursor: default; }
+  .week-day-row.rest:hover { border-color: var(--border); }
+  .day-name-col { width: 80px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  .day-name-col.today-label { color: var(--rose-deep); font-weight: 600; }
+  .day-workout-col { flex: 1; }
+  .day-workout-name { font-size: 14px; font-weight: 500; color: var(--charcoal); }
+  .day-workout-detail { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .day-status { font-size: 18px; }
+
+  /* Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: white; border-top: 1px solid var(--border);
+    display: flex; z-index: 100; padding: 12px 0 env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 20px rgba(45,32,32,0.06);
+  }
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer; padding: 4px; transition: all 0.2s; border: none; background: none;
+  }
+  .nav-icon { font-size: 20px; }
+  .nav-label { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-light); }
+  .nav-item.active .nav-label { color: var(--rose-deep); }
+
+  /* ─── PROGRAM PAGE ─── */
+  .program-grid { display: grid; gap: 12px; }
+  .program-week {
+    background: white; border-radius: 18px; border: 1.5px solid var(--border);
+    overflow: hidden; transition: all 0.2s;
+  }
+  .program-week.current-week { border-color: var(--rose-deep); }
+  .program-week-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 20px; cursor: pointer;
+  }
+  .pw-left { display: flex; align-items: center; gap: 12px; }
+  .pw-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--rose-pale); display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; color: var(--mauve);
+  }
+  .current-week .pw-num { background: var(--rose-deep); color: white; }
+  .pw-title { font-weight: 500; font-size: 15px; color: var(--charcoal); }
+  .pw-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .pw-badge {
+    font-size: 10px; letter-spacing: 1px; padding: 4px 10px; border-radius: 20px;
+    background: var(--rose-pale); color: var(--mauve);
+  }
+  .current-week .pw-badge { background: var(--rose-deep); color: white; }
+  .pw-chevron { font-size: 12px; color: var(--text-light); transition: transform 0.3s; }
+  .program-week.open .pw-chevron { transform: rotate(180deg); }
+  .program-week-body { display: none; padding: 0 20px 20px; border-top: 1px solid var(--border); }
+  .program-week.open .program-week-body { display: block; }
+  .pw-days { display: grid; gap: 8px; margin-top: 16px; }
+  .pw-day {
+    padding: 12px 16px; background: var(--cream); border-radius: 12px;
+    font-size: 13px; color: var(--text);
+  }
+  .pw-day-name { font-weight: 500; color: var(--charcoal); margin-bottom: 4px; }
+  .pw-day-detail { color: var(--text-muted); font-size: 12px; }
+
+  /* ─── HISTORY PAGE ─── */
+  .history-list { display: flex; flex-direction: column; gap: 12px; }
+  .history-item {
+    background: white; border-radius: 18px; padding: 20px;
+    border: 1.5px solid var(--border);
+  }
+  .history-date { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  .history-workout { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--charcoal); margin-bottom: 12px; }
+  .history-exercises { display: flex; flex-direction: column; gap: 6px; }
+  .history-exercise { display: flex; justify-content: space-between; font-size: 13px; }
+  .history-exercise-name { color: var(--text); }
+  .history-exercise-log { color: var(--text-muted); }
+  .empty-history {
+    text-align: center; padding: 80px 24px; color: var(--text-muted);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--charcoal); margin-bottom: 8px; }
+
+  /* Page container for sub-pages */
+  .page-header { padding: 60px 24px 24px; background: white; border-bottom: 1px solid var(--border); }
+  .page-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--charcoal); }
+  .page-content { max-width: 900px; margin: 0 auto; padding: 32px 24px 100px; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--charcoal); color: white; padding: 12px 24px; border-radius: 50px;
+    font-size: 13px; font-weight: 500; opacity: 0; transition: all 0.3s; z-index: 200; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(45,32,32,0.4);
+    display: flex; align-items: flex-end; justify-content: center;
+    z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: white; border-radius: 32px 32px 0 0; padding: 32px 24px 48px;
+    width: 100%; max-width: 600px; transform: translateY(100%); transition: transform 0.4s ease;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 24px; }
+  .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: var(--charcoal); margin-bottom: 6px; }
+  .modal-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
+  .modal-close {
+    position: absolute; top: 20px; right: 24px; background: var(--border); border: none;
+    width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--rose-muted); }
+  .modal { position: relative; }
+
+  .congrats-modal { text-align: center; }
+  .congrats-emoji { font-size: 64px; margin-bottom: 16px; }
+  .congrats-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--charcoal); margin-bottom: 8px; }
+  .congrats-sub { font-size: 15px; color: var(--text-muted); margin-bottom: 32px; line-height: 1.6; }
+
+  @media (max-width: 480px) {
+    .option-grid.cols-2 { grid-template-columns: 1fr; }
+    .option-grid.cols-3 { grid-template-columns: 1fr 1fr; }
+    .days-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .day-pill { padding: 10px 2px; font-size: 10px; }
+    .exercise-log { flex-direction: column; align-items: flex-end; gap: 4px; }
+    .log-input { width: 56px; }
+  }
+
+  .dash-padded { padding-bottom: 100px; }
+</style>
+</head>
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="welcome" class="screen active">
+  <div class="welcome-badge">✦ Women's Strength & Toning Program</div>
+  <h1 class="welcome-title">The 12-<em>Week</em><br>Method</h1>
+  <p class="welcome-subtitle">Lean. Strong. Intentional.</p>
+  <div class="welcome-stats">
+    <div class="stat"><span class="stat-num">12</span><span class="stat-label">Weeks</span></div>
+    <div class="stat"><span class="stat-num">~40</span><span class="stat-label">Min / Session</span></div>
+    <div class="stat"><span class="stat-num">3–5</span><span class="stat-label">Days / Week</span></div>
+  </div>
+  <button class="welcome-btn" onclick="startSurvey()">Begin Your Program →</button>
+  <p class="welcome-note">Your progress saves automatically to this device.</p>
+</div>
+
+<!-- SURVEY SCREEN -->
+<div id="survey" class="screen">
+  <div class="survey-wrap">
+    <div class="survey-header">
+      <span class="section-tag">✦ Getting Started</span>
+      <h2>Let's build your<br>perfect program.</h2>
+      <p>Answer a few questions so we can customize your 12-week plan.</p>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-steps" id="progressDots"></div>
+      <div class="progress-label" id="progressLabel">Step 1 of 6</div>
+    </div>
+
+    <!-- STEP 1: Name -->
+    <div class="survey-step active" id="step-1">
+      <div class="q-label">What should we call you?</div>
+      <div class="q-sub">We'll personalize your experience.</div>
+      <div class="name-wrap">
+        <input type="text" class="input-field" id="nameInput" placeholder="Your first name" oninput="validateStep(1)">
+        <span class="name-emoji">🌸</span>
+      </div>
+    </div>
+
+    <!-- STEP 2: Fitness Level -->
+    <div class="survey-step" id="step-2">
+      <div class="q-label">What's your current fitness level?</div>
+      <div class="q-sub">We'll calibrate your starting weights and intensity.</div>
+      <div class="option-grid">
+        <div class="option-card" onclick="selectOption(2, 'beginner', this)">
+          <div class="opt-icon">🌱</div>
+          <div class="opt-title">Beginner</div>
+          <div class="opt-desc">New to strength training or returning after a long break</div>
+        </div>
+        <div class="option-card" onclick="selectOption(2, 'intermediate', this)">
+          <div class="opt-icon">🔥</div>
+          <div class="opt-title">Intermediate</div>
+          <div class="opt-desc">Training consistently for 6+ months, comfortable with basic exercises</div>
+        </div>
+        <div class="option-card" onclick="selectOption(2, 'advanced', this)">
+          <div class="opt-icon">⚡</div>
+          <div class="opt-title">Advanced</div>
+          <div class="opt-desc">1–2+ years of consistent training, ready to push hard</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: Focus Area -->
+    <div class="survey-step" id="step-3">
+      <div class="q-label">Which area would you like to prioritize?</div>
+      <div class="q-sub">Your entire body will be trained — this just shifts the emphasis.</div>
+      <div class="option-grid cols-2">
+        <div class="option-card" onclick="selectOption(3, 'upper', this)">
+          <div class="opt-icon">💪</div>
+          <div class="opt-title">Upper Body</div>
+          <div class="opt-desc">Arms, shoulders, back, chest</div>
+        </div>
+        <div class="option-card" onclick="selectOption(3, 'lower', this)">
+          <div class="opt-icon">🍑</div>
+          <div class="opt-title">Lower Body</div>
+          <div class="opt-desc">Glutes, quads, hamstrings, calves</div>
+        </div>
+        <div class="option-card" onclick="selectOption(3, 'core', this)">
+          <div class="opt-icon">🎯</div>
+          <div class="opt-title">Core</div>
+          <div class="opt-desc">Abs, obliques, lower back stability</div>
+        </div>
+        <div class="option-card" onclick="selectOption(3, 'total', this)">
+          <div class="opt-icon">✨</div>
+          <div class="opt-title">Total Body</div>
+          <div class="opt-desc">Even emphasis across everything</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: Equipment -->
+    <div class="survey-step" id="step-4">
+      <div class="q-label">What dumbbell range do you have access to?</div>
+      <div class="q-sub">This helps us recommend the right starting weights for each exercise.</div>
+      <div class="option-grid">
+        <div class="option-card" onclick="selectOption(4, 'light', this)">
+          <div class="opt-icon">🪶</div>
+          <div class="opt-title">Light: 3–10 lbs</div>
+          <div class="opt-desc">Great for toning and higher rep work</div>
+        </div>
+        <div class="option-card" onclick="selectOption(4, 'medium', this)">
+          <div class="opt-icon">🏋️</div>
+          <div class="opt-title">Medium: 5–25 lbs</div>
+          <div class="opt-desc">Versatile for most exercises and progressions</div>
+        </div>
+        <div class="option-card" onclick="selectOption(4, 'heavy', this)">
+          <div class="opt-icon">💥</div>
+          <div class="opt-title">Full Range: 5–50 lbs</div>
+          <div class="opt-desc">Full access for advanced programming</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Days per week -->
+    <div class="survey-step" id="step-5">
+      <div class="q-label">How many days per week can you commit?</div>
+      <div class="q-sub">Be realistic — consistency is more important than frequency.</div>
+      <div class="option-grid cols-3">
+        <div class="option-card" onclick="selectOption(5, 3, this)">
+          <div class="opt-icon">3️⃣</div>
+          <div class="opt-title">3 Days</div>
+          <div class="opt-desc">Solid foundation, great recovery</div>
+        </div>
+        <div class="option-card" onclick="selectOption(5, 4, this)">
+          <div class="opt-icon">4️⃣</div>
+          <div class="opt-title">4 Days</div>
+          <div class="opt-desc">Optimal balance of volume + rest</div>
+        </div>
+        <div class="option-card" onclick="selectOption(5, 5, this)">
+          <div class="opt-icon">5️⃣</div>
+          <div class="opt-title">5 Days</div>
+          <div class="opt-desc">Maximum results, high commitment</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6: Which days -->
+    <div class="survey-step" id="step-6">
+      <div class="q-label">Which days work best for you?</div>
+      <div class="q-sub">Select your preferred training days. We'll build your schedule around them.</div>
+      <div class="days-grid" id="daysGrid">
+        <div class="day-pill" onclick="toggleDay('Mon', this)"><span class="day-short">M</span>Mon</div>
+        <div class="day-pill" onclick="toggleDay('Tue', this)"><span class="day-short">T</span>Tue</div>
+        <div class="day-pill" onclick="toggleDay('Wed', this)"><span class="day-short">W</span>Wed</div>
+        <div class="day-pill" onclick="toggleDay('Thu', this)"><span class="day-short">T</span>Thu</div>
+        <div class="day-pill" onclick="toggleDay('Fri', this)"><span class="day-short">F</span>Fri</div>
+        <div class="day-pill" onclick="toggleDay('Sat', this)"><span class="day-short">S</span>Sat</div>
+        <div class="day-pill" onclick="toggleDay('Sun', this)"><span class="day-short">S</span>Sun</div>
+      </div>
+      <div id="daysWarning" style="font-size:13px;color:var(--mauve);margin-top:12px;display:none;"></div>
+    </div>
+
+    <div class="survey-nav">
+      <button class="btn-back" id="backBtn" onclick="prevStep()" style="visibility:hidden">← Back</button>
+      <button class="btn-next" id="nextBtn" onclick="nextStep()" disabled>Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD SCREEN -->
+<div id="dashboard" class="screen">
+  <div class="dash-header">
+    <div class="dash-inner">
+      <div class="dash-greeting" id="dashGreeting">Good morning, <em>Lauren</em> ✦</div>
+      <div class="dash-sub" id="dashSub">Week 1 · Day 1 of your program</div>
+      <div class="week-progress" id="weekProgress"></div>
+    </div>
+  </div>
+
+  <!-- NAV TABS (inside dashboard) -->
+  <div id="dashToday" class="dash-content dash-padded">
+    <div class="dash-grid">
+      <div id="workoutCard"><!-- injected by JS --></div>
+      <div>
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-title"><span>📊</span> Your Progress</div>
+          <div class="stats-grid">
+            <div class="stat-card"><span class="stat-card-num" id="statWorkouts">0</span><span class="stat-card-label">Workouts</span></div>
+            <div class="stat-card"><span class="stat-card-num" id="statStreak">0</span><span class="stat-card-label">Week Streak</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>📅</span> Your Plan</div>
+          <div class="plan-overview">
+            <div class="plan-focus">
+              <span style="font-size:13px;color:var(--text-muted)">Focus:</span>
+              <span class="focus-badge" id="focusBadge">Total Body</span>
+            </div>
+            <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px">Training days this week:</div>
+            <div class="schedule-dots" id="scheduleDots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="week-view">
+      <div class="week-view-title">This Week</div>
+      <div class="week-days" id="weekDays"></div>
+    </div>
+  </div>
+
+  <div id="dashProgram" class="dash-content dash-padded" style="display:none">
+    <h2 class="week-view-title" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;margin-bottom:24px">Your 12-Week Program</h2>
+    <div class="program-grid" id="programGrid"></div>
+  </div>
+
+  <div id="dashHistory" class="dash-content dash-padded" style="display:none">
+    <h2 class="week-view-title" style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;margin-bottom:24px">Workout History</h2>
+    <div id="historyList"></div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-item active" id="nav-today" onclick="switchTab('today')">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Today</span>
+    </button>
+    <button class="nav-item" id="nav-program" onclick="switchTab('program')">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Program</span>
+    </button>
+    <button class="nav-item" id="nav-history" onclick="switchTab('history')">
+      <span class="nav-icon">📈</span>
+      <span class="nav-label">History</span>
+    </button>
+  </div>
+</div>
+
+<!-- CONGRATS MODAL -->
+<div class="modal-overlay" id="congratsModal">
+  <div class="modal congrats-modal">
+    <div class="modal-handle"></div>
+    <div class="congrats-emoji" id="congratsEmoji">🎉</div>
+    <div class="congrats-title" id="congratsTitle">Workout Complete!</div>
+    <div class="congrats-sub" id="congratsSub">You crushed today's session. Rest up and come back stronger.</div>
+    <button class="complete-workout-btn" onclick="closeModal()" style="background:var(--rose-deep)">Continue →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────
+
+const WORKOUT_TEMPLATES = {
+  upper: {
+    A: { name: "Upper Body Push", focus: "Chest, Shoulders, Triceps", exercises: [
+      { name: "Dumbbell Chest Press", muscle: "Chest", type: "strength" },
+      { name: "Overhead Shoulder Press", muscle: "Shoulders", type: "strength" },
+      { name: "Lateral Raises", muscle: "Shoulders", type: "strength" },
+      { name: "Tricep Kickbacks", muscle: "Triceps", type: "strength" },
+      { name: "Push-Ups", muscle: "Chest + Triceps", type: "bodyweight" },
+    ]},
+    B: { name: "Upper Body Pull", focus: "Back, Biceps, Rear Delts", exercises: [
+      { name: "Dumbbell Bent-Over Rows", muscle: "Back", type: "strength" },
+      { name: "Bicep Curls", muscle: "Biceps", type: "strength" },
+      { name: "Hammer Curls", muscle: "Biceps + Forearms", type: "strength" },
+      { name: "Rear Delt Flyes", muscle: "Rear Delts", type: "strength" },
+      { name: "Superman Hold", muscle: "Lower Back", type: "bodyweight" },
+    ]},
+  },
+  lower: {
+    A: { name: "Glutes & Hamstrings", focus: "Posterior Chain Focus", exercises: [
+      { name: "Romanian Deadlifts", muscle: "Hamstrings + Glutes", type: "strength" },
+      { name: "Glute Bridges", muscle: "Glutes", type: "bodyweight" },
+      { name: "Sumo Squats", muscle: "Glutes + Inner Thigh", type: "strength" },
+      { name: "Hip Thrusts", muscle: "Glutes", type: "strength" },
+      { name: "Donkey Kicks", muscle: "Glutes", type: "bodyweight" },
+    ]},
+    B: { name: "Quads & Calves", focus: "Anterior Chain + Calves", exercises: [
+      { name: "Goblet Squats", muscle: "Quads + Glutes", type: "strength" },
+      { name: "Reverse Lunges", muscle: "Quads + Glutes", type: "bodyweight" },
+      { name: "Bulgarian Split Squats", muscle: "Quads", type: "strength" },
+      { name: "Calf Raises", muscle: "Calves", type: "bodyweight" },
+      { name: "Step-Ups", muscle: "Quads + Glutes", type: "bodyweight" },
+    ]},
+  },
+  core: {
+    A: { name: "Core Strength", focus: "Abs + Obliques", exercises: [
+      { name: "Dumbbell Russian Twists", muscle: "Obliques", type: "strength" },
+      { name: "Plank Hold", muscle: "Core", type: "bodyweight" },
+      { name: "Bicycle Crunches", muscle: "Abs + Obliques", type: "bodyweight" },
+      { name: "Dead Bugs", muscle: "Deep Core", type: "bodyweight" },
+      { name: "Leg Raises", muscle: "Lower Abs", type: "bodyweight" },
+    ]},
+    B: { name: "Core Stability", focus: "Stability + Strength", exercises: [
+      { name: "Dumbbell Woodchops", muscle: "Obliques", type: "strength" },
+      { name: "Side Plank Hold", muscle: "Obliques", type: "bodyweight" },
+      { name: "Mountain Climbers", muscle: "Core + Cardio", type: "bodyweight" },
+      { name: "Bird Dogs", muscle: "Core + Balance", type: "bodyweight" },
+      { name: "Hollow Body Hold", muscle: "Deep Core", type: "bodyweight" },
+    ]},
+  },
+  total: {
+    A: { name: "Full Body Strength", focus: "Compound Movements", exercises: [
+      { name: "Goblet Squats", muscle: "Legs + Core", type: "strength" },
+      { name: "Dumbbell Chest Press", muscle: "Chest", type: "strength" },
+      { name: "Romanian Deadlifts", muscle: "Hamstrings + Glutes", type: "strength" },
+      { name: "Bent-Over Rows", muscle: "Back + Biceps", type: "strength" },
+      { name: "Overhead Press", muscle: "Shoulders", type: "strength" },
+    ]},
+    B: { name: "Full Body Power", focus: "Functional + Metabolic", exercises: [
+      { name: "Dumbbell Lunges", muscle: "Legs", type: "strength" },
+      { name: "Renegade Rows", muscle: "Back + Core", type: "strength" },
+      { name: "Sumo Deadlifts", muscle: "Glutes + Legs", type: "strength" },
+      { name: "Lateral Raises", muscle: "Shoulders", type: "strength" },
+      { name: "Push-Ups", muscle: "Chest + Triceps", type: "bodyweight" },
+    ]},
+  }
+};
+
+const CARDIO = [
+  { name: "Warm-Up March", duration: "3 min", type: "warmup" },
+  { name: "Jump Rope / High Knees", duration: "5 min", type: "cardio" },
+  { name: "Cool-Down Stretch", duration: "5 min", type: "cooldown" },
+];
+
+// Progressive overload: [sets, reps, intensity] per phase
+const PHASES = [
+  { weeks: [1,2,3], label: "Foundation", sets: 3, repsRange: "12–15", intensityMod: 0 },
+  { weeks: [4,5,6], label: "Build", sets: 3, repsRange: "10–12", intensityMod: 1 },
+  { weeks: [7,8,9], label: "Strengthen", sets: 4, repsRange: "8–10", intensityMod: 2 },
+  { weeks: [10,11,12], label: "Peak", sets: 4, repsRange: "6–8", intensityMod: 3 },
+];
+
+// Weight recommendations by fitness level + equipment + week phase
+const WEIGHT_RECS = {
+  beginner: { light: [3,3,5,5], medium: [5,5,8,10], heavy: [8,8,10,12] },
+  intermediate: { light: [5,5,7,8], medium: [10,12,15,15], heavy: [12,15,20,20] },
+  advanced: { light: [7,8,10,10], medium: [15,17,20,25], heavy: [20,25,30,35] },
+};
+
+// ─── STATE ───────────────────────────────────────────────────────────
+let state = {
+  step: 1,
+  totalSteps: 6,
+  survey: { name: '', fitnessLevel: '', focusArea: '', equipment: '', daysPerWeek: 0, trainingDays: [] },
+  currentWeek: 1,
+  currentDayIndex: 0,
+  completedWorkouts: {}, // { "W1D1": { date, exercises: [{name, reps, weight, done}] } }
+  startDate: null,
+  programSchedule: [], // Array of 12 weeks, each with day objects
+};
+
+// Load or init
+function loadState() {
+  const saved = localStorage.getItem('twelveWeekMethod_v2');
+  if (saved) {
+    const parsed = JSON.parse(saved);
+    Object.assign(state, parsed);
+    return true;
+  }
+  return false;
+}
+
+function saveState() {
+  localStorage.setItem('twelveWeekMethod_v2', JSON.stringify(state));
+}
+
+// ─── SURVEY LOGIC ────────────────────────────────────────────────────
+let selectedDays = [];
+let stepSelections = {};
+
+function startSurvey() {
+  showScreen('survey');
+  renderProgressDots();
+  validateStep(1);
+}
+
+function renderProgressDots() {
+  const el = document.getElementById('progressDots');
+  el.innerHTML = '';
+  for (let i = 1; i <= state.totalSteps; i++) {
+    const d = document.createElement('div');
+    d.className = 'step-dot' + (i === state.step ? ' active' : (i < state.step ? ' done' : ''));
+    el.appendChild(d);
+  }
+  document.getElementById('progressLabel').textContent = `Step ${state.step} of ${state.totalSteps}`;
+}
+
+function selectOption(step, value, el) {
+  const parent = el.closest('.option-grid');
+  parent.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  stepSelections[step] = value;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function toggleDay(day, el) {
+  const maxDays = stepSelections[5] || 3;
+  if (el.classList.contains('selected')) {
+    el.classList.remove('selected');
+    selectedDays = selectedDays.filter(d => d !== day);
+  } else {
+    if (selectedDays.length >= maxDays) {
+      showToast(`You can only select ${maxDays} days`);
+      return;
+    }
+    el.classList.add('selected');
+    selectedDays.push(day);
+  }
+  const warn = document.getElementById('daysWarning');
+  if (selectedDays.length === maxDays) {
+    warn.style.display = 'none';
+    document.getElementById('nextBtn').disabled = false;
+  } else {
+    warn.textContent = `Select ${maxDays - selectedDays.length} more day${maxDays - selectedDays.length > 1 ? 's' : ''}`;
+    warn.style.display = 'block';
+    document.getElementById('nextBtn').disabled = true;
+  }
+}
+
+function validateStep(step) {
+  const btn = document.getElementById('nextBtn');
+  if (step === 1) btn.disabled = document.getElementById('nameInput').value.trim().length < 2;
+  if (step === 6) btn.disabled = selectedDays.length !== (stepSelections[5] || 3);
+}
+
+function nextStep() {
+  // Save selection
+  if (state.step === 1) state.survey.name = document.getElementById('nameInput').value.trim();
+  if (state.step === 2) state.survey.fitnessLevel = stepSelections[2];
+  if (state.step === 3) state.survey.focusArea = stepSelections[3];
+  if (state.step === 4) state.survey.equipment = stepSelections[4];
+  if (state.step === 5) state.survey.daysPerWeek = stepSelections[5];
+  if (state.step === 6) {
+    state.survey.trainingDays = [...selectedDays];
+    completeSurvey();
+    return;
+  }
+
+  state.step++;
+  document.querySelectorAll('.survey-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(`step-${state.step}`).classList.add('active');
+  document.getElementById('backBtn').style.visibility = state.step > 1 ? 'visible' : 'hidden';
+  renderProgressDots();
+
+  // Validate new step
+  if (state.step === 6) {
+    document.getElementById('nextBtn').textContent = 'Build My Program →';
+    validateStep(6);
+  } else if (state.step in stepSelections) {
+    document.getElementById('nextBtn').disabled = false;
+  } else {
+    document.getElementById('nextBtn').disabled = true;
+  }
+  if (state.step === 1) validateStep(1);
+}
+
+function prevStep() {
+  state.step--;
+  document.querySelectorAll('.survey-step').forEach(s => s.classList.remove('active'));
+  document.getElementById(`step-${state.step}`).classList.add('active');
+  document.getElementById('backBtn').style.visibility = state.step > 1 ? 'visible' : 'hidden';
+  document.getElementById('nextBtn').textContent = 'Continue →';
+  document.getElementById('nextBtn').disabled = !(state.step in stepSelections || state.step === 1);
+  if (state.step === 1) validateStep(1);
+  renderProgressDots();
+}
+
+function completeSurvey() {
+  state.startDate = new Date().toISOString();
+  state.currentWeek = 1;
+  state.currentDayIndex = 0;
+  buildProgramSchedule();
+  saveState();
+  showDashboard();
+}
+
+// ─── PROGRAM BUILDER ─────────────────────────────────────────────────
+function buildProgramSchedule() {
+  const { focusArea, trainingDays } = state.survey;
+  const templates = WORKOUT_TEMPLATES[focusArea] || WORKOUT_TEMPLATES.total;
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  state.programSchedule = [];
+
+  for (let week = 1; week <= 12; week++) {
+    const phase = PHASES.find(p => p.weeks.includes(week));
+    const weekData = { week, phase: phase.label, days: [] };
+    let workoutCount = 0;
+
+    days.forEach(day => {
+      if (trainingDays.includes(day)) {
+        const template = workoutCount % 2 === 0 ? templates.A : templates.B;
+        weekData.days.push({
+          day,
+          isRest: false,
+          workout: template.name,
+          focus: template.focus,
+          exercises: buildExercises(template.exercises, week, phase),
+          completed: false,
+        });
+        workoutCount++;
+      } else {
+        weekData.days.push({ day, isRest: true, workout: 'Rest Day', focus: 'Recovery', exercises: [] });
+      }
+    });
+    state.programSchedule.push(weekData);
+  }
+}
+
+function buildExercises(templateExercises, week, phase) {
+  const { fitnessLevel, equipment } = state.survey;
+  const phaseIndex = PHASES.indexOf(phase);
+  const weightArr = WEIGHT_RECS[fitnessLevel]?.[equipment] || [10, 12, 15, 17];
+  const recommendedWeight = weightArr[phaseIndex];
+
+  const exercises = [];
+
+  // Warm-up
+  exercises.push({ name: "Warm-Up March / Dynamic Stretches", muscle: "Full Body", type: "warmup", sets: 1, reps: "3 min", recommendedWeight: null, isCardio: true });
+
+  templateExercises.forEach(ex => {
+    exercises.push({
+      name: ex.name,
+      muscle: ex.muscle,
+      type: ex.type,
+      sets: phase.sets,
+      reps: phase.repsRange,
+      recommendedWeight: ex.type === 'bodyweight' ? null : recommendedWeight,
+      isCardio: false,
+    });
+  });
+
+  // Cardio finisher
+  exercises.push({ name: "Cardio Finisher: High Knees / Jump Rope", muscle: "Cardio", type: "cardio", sets: 1, reps: "5 min", recommendedWeight: null, isCardio: true });
+  exercises.push({ name: "Cool-Down Stretch", muscle: "Full Body", type: "cooldown", sets: 1, reps: "5 min", recommendedWeight: null, isCardio: true });
+
+  return exercises;
+}
+
+// ─── DASHBOARD ───────────────────────────────────────────────────────
+function showDashboard() {
+  showScreen('dashboard');
+  renderDashboard();
+}
+
+function renderDashboard() {
+  const { survey, currentWeek, programSchedule } = state;
+  const weekData = programSchedule[currentWeek - 1];
+
+  // Greeting
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('dashGreeting').innerHTML = `${greeting}, <em>${survey.name}</em> ✦`;
+  document.getElementById('dashSub').textContent = `Week ${currentWeek} · ${weekData?.phase} Phase`;
+
+  // Week progress dots
+  const wpEl = document.getElementById('weekProgress');
+  wpEl.innerHTML = '';
+  for (let i = 1; i <= 12; i++) {
+    const d = document.createElement('div');
+    const isDone = i < currentWeek;
+    const isCurrent = i === currentWeek;
+    d.className = `week-dot ${isDone ? 'done' : isCurrent ? 'current' : 'future'}`;
+    d.textContent = i;
+    wpEl.appendChild(d);
+  }
+
+  // Focus badge
+  const focusLabels = { upper: 'Upper Body', lower: 'Lower Body', core: 'Core', total: 'Total Body' };
+  document.getElementById('focusBadge').textContent = focusLabels[survey.focusArea] || 'Total Body';
+
+  // Schedule dots
+  const allDays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const schedEl = document.getElementById('scheduleDots');
+  schedEl.innerHTML = '';
+  allDays.forEach(d => {
+    const div = document.createElement('div');
+    div.className = `sch-day ${survey.trainingDays.includes(d) ? 'on' : 'off'}`;
+    div.textContent = d[0];
+    schedEl.appendChild(div);
+  });
+
+  // Stats
+  const completed = Object.keys(state.completedWorkouts).length;
+  document.getElementById('statWorkouts').textContent = completed;
+  document.getElementById('statStreak').textContent = Math.floor(completed / (survey.daysPerWeek || 3));
+
+  // Today's workout
+  renderTodayCard();
+  renderWeekDays();
+}
+
+function getTodayDayName() {
+  return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date().getDay()];
+}
+
+function renderTodayCard() {
+  const weekData = state.programSchedule[state.currentWeek - 1];
+  if (!weekData) return;
+  const today = getTodayDayName();
+  const todayData = weekData.days.find(d => d.day === today);
+  const card = document.getElementById('workoutCard');
+
+  if (!todayData || todayData.isRest) {
+    card.innerHTML = `<div class="card rest-day-card">
+      <div class="rest-icon">🛁</div>
+      <div class="rest-title">Rest Day</div>
+      <div class="rest-text">Your body grows stronger during recovery. Hydrate, stretch, and enjoy the rest.</div>
+    </div>`;
+    return;
+  }
+
+  const key = `W${state.currentWeek}D${today}`;
+  const isCompleted = !!state.completedWorkouts[key];
+  const savedData = state.completedWorkouts[key];
+
+  let exercisesHTML = '';
+  todayData.exercises.forEach((ex, i) => {
+    const savedEx = savedData?.exercises?.[i] || {};
+    const isDone = savedEx.done || false;
+    const savedReps = savedEx.reps || '';
+    const savedWeight = savedEx.weight || '';
+
+    if (ex.isCardio) {
+      exercisesHTML += `
+        <div class="section-divider"><div class="divider-line"></div><div class="divider-label">${ex.type === 'warmup' ? '⚡ Warm Up' : ex.type === 'cooldown' ? '🧘 Cool Down' : '🔥 Cardio'}</div><div class="divider-line"></div></div>
+        <div class="exercise-item ${isDone ? 'completed' : ''}" id="ex-${i}" onclick="toggleExercise(${i}, '${key}')">
+          <div class="exercise-check"></div>
+          <div class="exercise-info"><div class="exercise-name">${ex.name}</div><div class="exercise-target">${ex.reps} · ${ex.muscle}</div></div>
+        </div>`;
+    } else {
+      const weightHint = ex.recommendedWeight ? `Start with ${ex.recommendedWeight} lbs` : 'Bodyweight';
+      exercisesHTML += `
+        <div class="exercise-item ${isDone ? 'completed' : ''}" id="ex-${i}" onclick="toggleExercise(${i}, '${key}')">
+          <div class="exercise-check"></div>
+          <div class="exercise-info">
+            <div class="exercise-name">${ex.name}</div>
+            <div class="exercise-target">${ex.sets} sets × ${ex.reps} reps · ${ex.muscle}</div>
+            <div class="exercise-recommend">💡 ${weightHint}</div>
+          </div>
+          <div class="exercise-log" onclick="event.stopPropagation()">
+            <div>
+              <input class="log-input" type="number" placeholder="Reps" value="${savedReps}" onchange="logExercise(${i}, '${key}', 'reps', this.value)" id="reps-${i}">
+              <span class="log-label">Reps</span>
+            </div>
+            <div>
+              <input class="log-input" type="number" placeholder="Lbs" value="${savedWeight}" onchange="logExercise(${i}, '${key}', 'weight', this.value)" id="weight-${i}">
+              <span class="log-label">Weight</span>
+            </div>
+          </div>
+        </div>`;
+    }
+  });
+
+  card.innerHTML = `
+    <div class="card">
+      <div class="today-week-label">Week ${state.currentWeek} · ${weekData.phase} Phase</div>
+      <div class="today-title">${todayData.workout}</div>
+      <div class="today-meta">~40 minutes · ${todayData.focus}</div>
+      <div class="exercise-list">${exercisesHTML}</div>
+      ${isCompleted
+        ? `<button class="complete-workout-btn" style="background:var(--success);color:var(--charcoal)" disabled>✓ Workout Complete</button>`
+        : `<button class="complete-workout-btn" onclick="completeWorkout('${key}')">Mark Workout Complete</button>`}
+    </div>`;
+}
+
+function toggleExercise(index, key) {
+  if (!state.completedWorkouts[key]) state.completedWorkouts[key] = { exercises: [] };
+  if (!state.completedWorkouts[key].exercises[index]) state.completedWorkouts[key].exercises[index] = {};
+  const ex = state.completedWorkouts[key].exercises[index];
+  ex.done = !ex.done;
+  const el = document.getElementById(`ex-${index}`);
+  if (el) el.classList.toggle('completed', ex.done);
+  saveState();
+}
+
+function logExercise(index, key, field, value) {
+  if (!state.completedWorkouts[key]) state.completedWorkouts[key] = { exercises: [] };
+  if (!state.completedWorkouts[key].exercises[index]) state.completedWorkouts[key].exercises[index] = {};
+  state.completedWorkouts[key].exercises[index][field] = value;
+  saveState();
+}
+
+function completeWorkout(key) {
+  const weekData = state.programSchedule[state.currentWeek - 1];
+  const today = getTodayDayName();
+  const todayData = weekData?.days.find(d => d.day === today);
+
+  if (!state.completedWorkouts[key]) state.completedWorkouts[key] = { exercises: [] };
+  state.completedWorkouts[key].date = new Date().toISOString();
+  state.completedWorkouts[key].workoutName = todayData?.workout || 'Workout';
+  state.completedWorkouts[key].weekPhase = weekData?.phase;
+
+  // Auto advance week if all training days done
+  const trainingKeys = weekData.days.filter(d => !d.isRest).map(d => `W${state.currentWeek}D${d.day}`);
+  const allDone = trainingKeys.every(k => !!state.completedWorkouts[k]);
+  if (allDone && state.currentWeek < 12) {
+    state.currentWeek++;
+  }
+
+  saveState();
+  renderTodayCard();
+  renderWeekDays();
+  document.getElementById('statWorkouts').textContent = Object.keys(state.completedWorkouts).length;
+
+  showCongratsModal(todayData?.workout);
+}
+
+function showCongratsModal(workoutName) {
+  const messages = [
+    ["🎉", "Workout Complete!", "You crushed it today. Rest, hydrate, and come back stronger."],
+    ["💪", "That's What We're Talking About!", "Every rep gets you closer to your goal. Proud of you."],
+    ["🌸", "Beautiful Work.", "Consistency is the secret. You showed up — that's everything."],
+    ["⚡", "Strong as Ever.", "Another one in the books. Your body is changing. Keep going."],
+  ];
+  const [emoji, title, sub] = messages[Math.floor(Math.random() * messages.length)];
+  document.getElementById('congratsEmoji').textContent = emoji;
+  document.getElementById('congratsTitle').textContent = title;
+  document.getElementById('congratsSub').textContent = sub;
+  document.getElementById('congratsModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('congratsModal').classList.remove('open');
+}
+
+function renderWeekDays() {
+  const weekData = state.programSchedule[state.currentWeek - 1];
+  if (!weekData) return;
+  const today = getTodayDayName();
+  const el = document.getElementById('weekDays');
+  el.innerHTML = '';
+
+  weekData.days.forEach(d => {
+    const key = `W${state.currentWeek}D${d.day}`;
+    const isToday = d.day === today;
+    const isCompleted = !!state.completedWorkouts[key];
+    const isRest = d.isRest;
+
+    const row = document.createElement('div');
+    row.className = `week-day-row ${isToday ? 'today' : ''} ${isCompleted ? 'completed-day' : ''} ${isRest ? 'rest' : ''}`;
+    row.innerHTML = `
+      <div class="day-name-col ${isToday ? 'today-label' : ''}">${d.day}${isToday ? ' · Today' : ''}</div>
+      <div class="day-workout-col">
+        <div class="day-workout-name">${d.workout}</div>
+        <div class="day-workout-detail">${d.focus}</div>
+      </div>
+      <div class="day-status">${isCompleted ? '✅' : isRest ? '💤' : isToday ? '▶️' : '○'}</div>`;
+    el.appendChild(row);
+  });
+}
+
+// ─── PROGRAM PAGE ─────────────────────────────────────────────────────
+function renderProgramPage() {
+  const el = document.getElementById('programGrid');
+  el.innerHTML = '';
+  state.programSchedule.forEach((week, idx) => {
+    const isCurrent = week.week === state.currentWeek;
+    const div = document.createElement('div');
+    div.className = `program-week ${isCurrent ? 'current-week' : ''}`;
+    div.innerHTML = `
+      <div class="program-week-header" onclick="toggleWeekAccordion(this)">
+        <div class="pw-left">
+          <div class="pw-num">${week.week}</div>
+          <div>
+            <div class="pw-title">Week ${week.week}</div>
+            <div class="pw-sub">${week.phase} Phase</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="pw-badge">${isCurrent ? '← You Are Here' : week.week < state.currentWeek ? '✓ Complete' : 'Upcoming'}</div>
+          <div class="pw-chevron">▼</div>
+        </div>
+      </div>
+      <div class="program-week-body">
+        <div class="pw-days">
+          ${week.days.map(d => `
+            <div class="pw-day">
+              <div class="pw-day-name">${d.day} — ${d.workout}</div>
+              <div class="pw-day-detail">${d.isRest ? '🛁 Recovery day' : `${d.focus}`}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+    el.appendChild(div);
+    if (isCurrent) {
+      div.classList.add('open');
+      div.querySelector('.pw-chevron').style.transform = 'rotate(180deg)';
+    }
+  });
+}
+
+function toggleWeekAccordion(header) {
+  const week = header.closest('.program-week');
+  week.classList.toggle('open');
+  header.querySelector('.pw-chevron').style.transform = week.classList.contains('open') ? 'rotate(180deg)' : '';
+}
+
+// ─── HISTORY PAGE ─────────────────────────────────────────────────────
+function renderHistoryPage() {
+  const el = document.getElementById('historyList');
+  const entries = Object.entries(state.completedWorkouts)
+    .filter(([k, v]) => v.date)
+    .sort((a, b) => new Date(b[1].date) - new Date(a[1].date));
+
+  if (entries.length === 0) {
+    el.innerHTML = `<div class="empty-history"><div class="empty-icon">📓</div><div class="empty-title">No workouts yet.</div><p style="color:var(--text-muted);font-size:14px">Complete your first workout to see your history here.</p></div>`;
+    return;
+  }
+
+  el.innerHTML = entries.map(([key, data]) => {
+    const date = new Date(data.date);
+    const dateStr = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const exList = (data.exercises || []).filter(e => e && (e.reps || e.weight)).map(e =>
+      `<div class="history-exercise"><span class="history-exercise-name">${e.name || '—'}</span><span class="history-exercise-log">${e.reps ? e.reps + ' reps' : ''}${e.reps && e.weight ? ' · ' : ''}${e.weight ? e.weight + ' lbs' : ''}</span></div>`
+    ).join('');
+    return `<div class="history-item">
+      <div class="history-date">${dateStr}</div>
+      <div class="history-workout">${data.workoutName || key}</div>
+      <div class="history-exercises">${exList || '<span style="font-size:13px;color:var(--text-muted)">No reps logged</span>'}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── NAV ─────────────────────────────────────────────────────────────
+function switchTab(tab) {
+  document.getElementById('dashToday').style.display = tab === 'today' ? 'block' : 'none';
+  document.getElementById('dashProgram').style.display = tab === 'program' ? 'block' : 'none';
+  document.getElementById('dashHistory').style.display = tab === 'history' ? 'block' : 'none';
+  ['today','program','history'].forEach(t => document.getElementById(`nav-${t}`).classList.toggle('active', t === tab));
+  if (tab === 'program') renderProgramPage();
+  if (tab === 'history') renderHistoryPage();
+}
+
+// ─── UTILS ────────────────────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  if (loadState() && state.survey.name) {
+    showDashboard();
+  } else {
+    showScreen('welcome');
+  }
+});
+</script>
+</body>
+</html>
